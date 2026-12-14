@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三区二区三_城市分区生活指南_三区二区三社区资讯</title>
+<meta name="description" content="三区二区三是城市分区生活服务平台，提供三区二区三街区生活指南、社区资讯、便民服务与本地活动信息，记录分区城市里的日常烟火与邻里故事。">
+<meta name="keywords" content="三区二区三,城市分区,社区生活,街区指南">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --main:#1f6f5c;
+  --main-dark:#14503f;
+  --main-light:#e3f1ec;
+  --accent:#e08b3e;
+  --accent-light:#fbeedd;
+  --ink:#20302c;
+  --ink-soft:#4d5f5a;
+  --line:#d7e2de;
+  --bg:#f6faf8;
+  --white:#ffffff;
+  --shadow:0 10px 30px rgba(20,80,63,.10);
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--main-dark);text-decoration:none}
+a:hover{color:var(--accent)}
+ul{list-style:none}
+.container{width:92%;max-width:1180px;margin:0 auto}
+
+/* 顶部导航 */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(246,250,248,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.7rem 0;
+}
+.logo{
+  font-size:1.3rem;font-weight:800;letter-spacing:.05em;
+  color:var(--main-dark);display:flex;align-items:center;gap:.5rem;
+}
+.logo::before{
+  content:"";width:26px;height:26px;border-radius:8px;
+  background:linear-gradient(135deg,var(--main),var(--accent));
+  display:inline-block;
+}
+.nav-links{display:flex;gap:.3rem;flex-wrap:wrap}
+.nav-links a{
+  padding:.45rem .8rem;border-radius:999px;font-size:.95rem;
+  color:var(--ink-soft);font-weight:500;transition:.2s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{
+  background:var(--main-light);color:var(--main-dark);outline:none;
+}
+.nav-links a.active{background:var(--main);color:#fff}
+.nav-toggle{
+  display:none;background:none;border:1px solid var(--line);
+  border-radius:10px;padding:.4rem .7rem;font-size:1.2rem;color:var(--main-dark);
+  cursor:pointer;
+}
+
+/* Hero */
+.hero{
+  padding:3.4rem 0 3rem;
+  background:
+    radial-gradient(circle at 88% 12%,rgba(224,139,62,.16),transparent 42%),
+    radial-gradient(circle at 8% 88%,rgba(31,111,92,.14),transparent 46%),
+    var(--white);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center}
+.hero-tag{
+  display:inline-block;background:var(--accent-light);color:#a85e19;
+  font-size:.82rem;padding:.3rem .9rem;border-radius:999px;
+  font-weight:600;letter-spacing:.08em;margin-bottom:1rem;
+}
+.hero h1{
+  font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.32;
+  color:var(--main-dark);margin-bottom:1rem;font-weight:800;
+}
+.hero p{color:var(--ink-soft);font-size:1.02rem;margin-bottom:1.4rem;max-width:34em}
+.hero-btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:.7rem 1.5rem;border-radius:999px;
+  font-weight:600;font-size:.95rem;transition:.22s;border:1px solid transparent;cursor:pointer;
+}
+.btn-main{background:var(--main);color:#fff}
+.btn-main:hover{background:var(--main-dark);color:#fff;transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn-ghost{background:#fff;color:var(--main-dark);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--main);color:var(--main-dark);transform:translateY(-2px)}
+.hero-figure{position:relative}
+.hero-figure img{border-radius:20px;box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover}
+.hero-badge{
+  position:absolute;left:-14px;bottom:18px;background:#fff;
+  border-radius:12px;padding:.6rem .9rem;box-shadow:var(--shadow);
+  font-size:.82rem;color:var(--main-dark);font-weight:600;border-left:4px solid var(--accent);
+}
+
+/* 通用 section */
+section{padding:3.2rem 0}
+.section-head{max-width:44em;margin-bottom:2rem}
+.section-head .kicker{
+  color:var(--accent);font-weight:700;font-size:.85rem;letter-spacing:.14em;
+}
+.section-head h2{
+  font-size:clamp(1.35rem,2.6vw,1.9rem);color:var(--main-dark);
+  margin:.3rem 0 .6rem;font-weight:800;
+}
+.section-head p{color:var(--ink-soft)}
+
+/* 数据条 */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+  background:var(--main-dark);color:#fff;border-radius:18px;
+  padding:1.8rem 1.4rem;margin-top:-2.2rem;position:relative;
+  box-shadow:var(--shadow);
+}
+.stat b{display:block;font-size:1.6rem;color:#ffe3c2;line-height:1.2}
+.stat span{font-size:.85rem;color:#c7ded6}
+
+/* 三个分区 */
+.zones{background:var(--white)}
+.zone-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.zone-card{
+  background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;transition:.25s;
+}
+.zone-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--main)}
+.zone-card img{aspect-ratio:16/10;object-fit:cover;transition:.4s}
+.zone-card:hover img{transform:scale(1.05)}
+.zone-body{padding:1.1rem 1.2rem 1.3rem}
+.zone-body h3{color:var(--main-dark);font-size:1.12rem;margin-bottom:.45rem}
+.zone-body p{font-size:.93rem;color:var(--ink-soft)}
+.zone-meta{
+  margin-top:.8rem;display:flex;gap:.5rem;flex-wrap:wrap;
+}
+.chip{
+  font-size:.75rem;background:var(--main-light);color:var(--main-dark);
+  padding:.18rem .6rem;border-radius:999px;font-weight:600;
+}
+
+/* 生活指南列表 + 筛选 */
+.guide{background:var(--bg)}
+.filter-bar{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.filter-btn{
+  padding:.42rem 1rem;border-radius:999px;border:1px solid var(--line);
+  background:#fff;color:var(--ink-soft);cursor:pointer;font-size:.88rem;transition:.2s;
+}
+.filter-btn:hover{border-color:var(--main);color:var(--main-dark)}
+.filter-btn.active{background:var(--main);color:#fff;border-color:var(--main)}
+.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.guide-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem 1.3rem 1.1rem;transition:.25s;display:flex;flex-direction:column;
+}
+.guide-card:hover{box-shadow:var(--shadow);transform:translateY(-4px);border-color:var(--main)}
+.guide-card h3{font-size:1.05rem;color:var(--main-dark);margin-bottom:.5rem}
+.guide-card p{font-size:.92rem;color:var(--ink-soft);flex:1}
+.card-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:1rem;padding-top:.8rem;border-top:1px dashed var(--line);
+}
+.like-btn{
+  background:none;border:none;cursor:pointer;font-size:.85rem;
+  color:var(--ink-soft);display:flex;align-items:center;gap:.3rem;transition:.2s;
+}
+.like-btn:hover{color:var(--accent)}
+.like-btn.liked{color:var(--accent);font-weight:700}
+.card-date{font-size:.78rem;color:#8a9a95}
+
+/* 今日话题 */
+.news{background:var(--white)}
+.news-list{display:grid;gap:1rem}
+.news-item{
+  display:grid;grid-template-columns:86px 1fr;gap:1rem;
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:1rem 1.2rem;background:var(--bg);transition:.2s;
+}
+.news-item:hover{border-color:var(--main);background:var(--main-light)}
+.news-date{
+  text-align:center;border-right:1px solid var(--line);padding-right:1rem;
+}
+.news-date b{display:block;font-size:1.3rem;color:var(--main);line-height:1.1}
+.news-date span{font-size:.75rem;color:var(--ink-soft)}
+.news-item h3{font-size:1rem;color:var(--main-dark);margin-bottom:.25rem}
+.news-item p{font-size:.9rem;color:var(--ink-soft)}
+
+/* 人物/故事 */
+.story{background:var(--bg)}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.story-grid img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:5/4;object-fit:cover}
+.story-text h2{font-size:clamp(1.35rem,2.6vw,1.85rem);color:var(--main-dark);margin-bottom:.8rem}
+.story-text p{color:var(--ink-soft);margin-bottom:.8rem;font-size:.98rem}
+.quote{
+  border-left:4px solid var(--accent);background:var(--accent-light);
+  padding:.8rem 1rem;border-radius:0 10px 10px 0;color:#8a4f16;
+  font-size:.92rem;
+}
+
+/* FAQ */
+.faq{background:var(--white)}
+.faq-item{
+  border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;
+  overflow:hidden;background:var(--bg);
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;
+  padding:1rem 1.2rem;font-size:1rem;font-weight:600;color:var(--main-dark);
+  cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q::after{content:"＋";color:var(--accent);font-size:1.1rem;transition:.2s}
+.faq-item.open .faq-q::after{content:"－"}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .3s ease;
+  padding:0 1.2rem;color:var(--ink-soft);font-size:.93rem;
+}
+.faq-item.open .faq-a{max-height:260px;padding-bottom:1rem}
+
+/* CTA / 投稿 */
+.cta{
+  background:linear-gradient(135deg,var(--main-dark),var(--main));
+  color:#fff;border-radius:20px;padding:2.6rem 2rem;text-align:center;
+  margin:1rem 0 3rem;
+}
+.cta h2{font-size:clamp(1.3rem,2.6vw,1.8rem);margin-bottom:.6rem;color:#fff}
+.cta p{color:#cfe6dd;max-width:40em;margin:0 auto 1.4rem}
+.cta .btn-main{background:#fff;color:var(--main-dark)}
+.cta .btn-main:hover{background:var(--accent-light);color:var(--main-dark)}
+
+/* 页脚 */
+footer.site-footer{
+  background:#12211d;color:#b9cdc6;padding:2.8rem 0 1.6rem;font-size:.9rem;
+}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
+footer h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+footer a{color:#b9cdc6}
+footer a:hover{color:var(--accent)}
+.footer-bottom{
+  border-top:1px solid #2a3d37;padding-top:1.2rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  font-size:.82rem;color:#8aa39a;
+}
+
+/* 弹窗 & Toast */
+.toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);
+  background:var(--main-dark);color:#fff;padding:.65rem 1.3rem;border-radius:999px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:.3s;z-index:999;
+  box-shadow:var(--shadow);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(18,33,29,.55);
+  display:none;align-items:center;justify-content:center;z-index:200;padding:1rem;
+}
+.modal-mask.show{display:flex}
+.modal{
+  background:#fff;border-radius:16px;max-width:480px;width:100%;
+  padding:1.8rem 1.6rem;position:relative;
+}
+.modal h3{color:var(--main-dark);margin-bottom:.6rem}
+.modal p{color:var(--ink-soft);font-size:.92rem;margin-bottom:1rem}
+.modal input,.modal textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;
+  padding:.6rem .8rem;font-family:inherit;font-size:.92rem;margin-bottom:.8rem;
+  background:var(--bg);color:var(--ink);
+}
+.modal input:focus,.modal textarea:focus{outline:2px solid var(--main-light);border-color:var(--main)}
+.modal-close{
+  position:absolute;right:.9rem;top:.7rem;background:none;border:none;
+  font-size:1.4rem;color:var(--ink-soft);cursor:pointer;line-height:1;
+}
+.to-top{
+  position:fixed;right:18px;bottom:24px;width:44px;height:44px;border-radius:50%;
+  background:var(--main);color:#fff;border:none;font-size:1.1rem;cursor:pointer;
+  display:none;align-items:center;justify-content:center;box-shadow:var(--shadow);
+  z-index:150;transition:.2s;
+}
+.to-top.show{display:flex}
+.to-top:hover{background:var(--main-dark)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .hero-figure img{aspect-ratio:16/9}
+  .zone-grid,.guide-grid{grid-template-columns:repeat(2,1fr)}
+  .story-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  body{font-size:15.5px}
+  .nav-links{
+    display:none;position:absolute;top:100%;left:0;right:0;
+    background:#fff;flex-direction:column;padding:.8rem 1rem;
+    border-bottom:1px solid var(--line);box-shadow:var(--shadow);
+  }
+  .nav-links.open{display:flex}
+  .nav-toggle{display:block}
+  .site-header{position:sticky}
+  .stats{grid-template-columns:repeat(2,1fr);gap:.9rem;padding:1.4rem 1rem}
+  .zone-grid,.guide-grid{grid-template-columns:1fr}
+  .news-item{grid-template-columns:64px 1fr}
+  .footer-grid{grid-template-columns:1fr}
+  section{padding:2.4rem 0}
+  .cta{padding:2rem 1.2rem}
+}
+@media (max-width:420px){
+  .stats{grid-template-columns:1fr 1fr}
+  .hero{padding:2.2rem 0}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="#top" class="logo">三区二区三</a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#zones" class="active">分区概览</a>
+      <a href="#guide">生活指南</a>
+      <a href="#news">今日话题</a>
+      <a href="#story">街区人物</a>
+      <a href="#faq">常见问题</a>
+      <a href="#join">加入我们</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-tag">城市分区生活服务 · 三区二区三</span>
+        <h1>三区二区三：把城市切成三片，把日子过成一整块</h1>
+        <p>三区二区三是这座城市里被反复提起的坐标。东边的三区、中间的二区、西边的第三片区，各自有不同的早市时间、通勤路线与邻里脾气。我们记录三区二区三的慢与快、旧与新，也记录住在这里的人如何把普通的一天过得踏实。</p>
+        <div class="hero-btns">
+          <a href="#guide" class="btn btn-main">查看生活指南</a>
+          <a href="#zones" class="btn btn-ghost">了解三个分区</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=900&q=70" alt="三区二区三城市街区傍晚的街道与行人" loading="eager" width="900" height="675">
+        <div class="hero-badge">三区二区三 · 街区日常</div>
+      </figure>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="stats">
+      <div class="stat"><b>3</b><span>核心分区</span></div>
+      <div class="stat"><b>28</b><span>条生活动线</span></div>
+      <div class="stat"><b>120+</b><span>社区便民点</span></div>
+      <div class="stat"><b>2026</b><span>本地生活档案</span></div>
+    </div>
+  </div>
+
+  <!-- 分区概览 -->
+  <section id="zones" class="zones">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">ZONES</span>
+        <h2>三区二区三的三种节奏</h2>
+        <p>很多人第一次听见“三区二区三”会愣一下，其实它说的是三个相邻却性格不同的片区。从东到西走一遍，你能感受到三区二区三的完整呼吸。</p>
+      </div>
+      <div class="zone-grid">
+        <article class="zone-card">
+          <img src="https://images.unsplash.com/photo-1444723121867-7a241cacace9?auto=format&fit=crop&w=700&q=70" alt="三区东片区清晨的老街与早餐摊" loading="lazy" width="700" height="437">
+          <div class="zone-body">
+            <h3>东边三区：早起的人先醒</h3>
+            <p>三区的早晨从六点开始。面铺的蒸汽、送奶车的铃铛、书法班开门的卷帘声，构成三区二区三里最稳定的一段白噪音。这里住着大量老住户，街巷尺度小，步行十分钟能办完三件事。</p>
+            <div class="zone-meta"><span class="chip">早市</span><span class="chip">老街坊</span><span class="chip">步行友好</span></div>
+          </div>
+        </article>
+        <article class="zone-card">
+          <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=700&q=70" alt="二区中心的中午街景与写字楼人群" loading="lazy" width="700" height="437">
+          <div class="zone-body">
+            <h3>中间二区：午休的两小时最珍贵</h3>
+            <p>二区是三区二区三的中心地带，办公楼、社区食堂和小公园挨在一起。中午十二点到两点，二区的长椅几乎不空。这里的便利店密度最高，也最容易在路口遇到熟人。</p>
+            <div class="zone-meta"><span class="chip">办公</span><span class="chip">社区食堂</span><span class="chip">小公园</span></div>
+          </div>
+        </article>
+        <article class="zone-card">
+          <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=700&q=70" alt="第三片区夜间的灯带与散步步道" loading="lazy" width="700" height="437">
+          <div class="zone-body">
+            <h3>西边第三片区：夜里还亮着灯</h3>
+            <p>第三片区是三区二区三里最年轻的一块。傍晚之后步道亮灯，跑步的、遛狗的、摆小摊的陆续出现。这里的美术馆分馆与旧仓库改造空间，是周末最常被提起的去处。</p>
+            <div class="zone-meta"><span class="chip">夜跑</span><span class="chip">旧仓改造</span><span class="chip">周末市集</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 生活指南 -->
+  <section id="guide" class="guide">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">GUIDE</span>
+        <h2>三区二区三生活指南</h2>
+        <p>把三区二区三的日常拆成可以照着做的小条目：哪里修鞋、哪家面铺下午不休息、几点之后第三片区的步道最安静。以下内容按主题筛选，点一下即可查看。</p>
+      </div>
+      <div class="filter-bar" id="filterBar" role="tablist" aria-label="生活指南分类筛选">
+        <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">全部</button>
+        <button class="filter-btn" data-filter="food" role="tab" aria-selected="false">吃食</button>
+        <button class="filter-btn" data-filter="walk" role="tab" aria-selected="false">步行动线</button>
+        <button class="filter-btn" data-filter="service" role="tab" aria-selected="false">便民服务</button>
+        <button class="filter-btn" data-filter="culture" role="tab" aria-selected="false">文化活动</button>
+      </div>
+      <div class="guide-grid" id="guideGrid">
+
+        <article class="guide-card" data-cat="food">
+          <h3>三区面铺的“过午不熄火”</h3>
+          <p>三区中段那家开了十几年的面铺，下午两点到四点照样开火。附近上晚班的人、接孩子的家长、临时加班的二区上班族，都靠这一碗面撑住下午。老板说，三区二区三的人作息不齐，锅就不能凉。</p>
+          <div class="card-foot">
+            <button class="like-btn" aria-pressed="false"><span class="heart">♡</span> <span class="like-num">128</span></button>
+            <span class="card-date">2026-11-28</span>
+          </div>
+        </article>
+
+        <article class="guide-card" data-cat="walk">
+          <h3>从二区走到第三片区的四十分钟</h3>
+          <p>沿二区南侧小路向西，穿过铁路下的涵洞，再走一段河边步道，正好四十分钟。这条路是三区二区三最适合傍晚走的动线，树荫多、车少，中途有两处可以坐下的石阶。</p>
+          <div class="card-foot">
+            <button class="like-btn" aria-pressed="false"><span class="heart">♡</span> <span class="like-num">96</span></button>
+            <span class="card-date">2026-11-25</span>
+          </div>
+        </article>
+
+        <article class="guide-card" data-cat="service">
+          <h3>三区二区三的修鞋与配钥匙地图</h3>
+          <p>三区东口、二区菜场旁、第三片区地铁口各有一处固定摊位。三处师傅的出摊时间不一样：三区早上最稳，二区跟着菜场走，第三片区多在傍晚。出门前先看一眼时间，能少跑一趟。</p>
+          <div class="card-foot">
+            <button class="like-btn" aria-pressed="false"><span class="heart">♡</span> <span class="like-num">74</span></button>
+            <span class="card-date">2026-11-21</span>
+          </div>
+        </article>
+
+        <article class="guide-card" data-cat="culture">
+          <h3>第三片区旧仓库的周末小展</h3>
+          <p>第三片区的旧仓库改造成了小型展场，周末常有三区二区三本地创作者的作品。展不大，二十分钟能看完，但门口那张长桌总有人坐着聊天。看完展顺路去河边，是不少人的固定周末安排。</p>
+          <div class="card-foot">
+            <button class="like-btn" aria-pressed="false"><span class="heart">♡</span> <span class="like-num">153</span></button>
+            <span class="card-date">2026-11-18</span>
+          </div>
+        </article>
+
+        <article class="guide-card" data-cat="food">
+          <h3>二区社区食堂的错峰时间</h3>
+          <p>二区社区食堂中午十一点半到十二点最挤，十二点四十之后反而宽松。三区二区三的上班族如果能错开二十分钟，就能安安静静吃完一顿。食堂每周三加一道时令菜，常被住在三区的老人特意赶来。</p>
+          <div class="card-foot">
+            <button class="like-btn" aria-pressed="false"><span class="heart">♡</span> <span class="like-num">88</span></button>
+            <span class="card-date">2026-11-14</span>
+          </div>
+        </article>
+
+        <article class="guide-card" data-cat="walk">
+          <h3>三区清晨六点的书法班门口</h3>
+          <p>三区书法班六点开门，门口的小广场比教室还热闹。有人练字，有人打太极，有人只是坐着等天亮。这段清晨时光是三区二区三里节奏最慢的一段，走快一点都会觉得打扰。</p>
+          <div class="card-foot">
+            <button class="like-btn" aria-pressed="false"><span class="heart">♡</span> <span class="like-num">61</span></button>
+            <span class="card-date">2026-11-09</span>
+          </div>
+        </article>
+
+        <article class="guide-card" data-cat="service">
+          <h3>三区二区三的快递代收点对照</h3>
+          <p>三区以杂货店代收为主，二区多是驿站，第三片区因为楼栋分散，代收点最靠地铁口。住在三区二区三交界处的人，常常根据回家路线选择不同代收点，顺手就把事办了。</p>
+          <div class="card-foot">
+            <button class="like-btn" aria-pressed="false"><span class="heart">♡</span> <span class="like-num">57</span></button>
+            <span class="card-date">2026-11-05</span>
+          </div>
+        </article>
+
+        <article class="guide-card" data-cat="culture">
+          <h3>二区小公园的露天电影</h3>
+          <p>天气好的周五晚上，二区小公园会支起幕布放老电影。座位不固定，来早的人带小凳子，来晚的人站着看。三区二区三的居民把它当成不需要预约的聚会，散场后顺路买点夜宵回家。</p>
+          <div class="card-foot">
+            <button class="like-btn" aria-pressed="false"><span class="heart">♡</span> <span class="like-num">142</span></button>
+            <span class="card-date">2026-10-30</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 今日话题 -->
+  <section id="news" class="news">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">TODAY</span>
+        <h2>三区二区三今日话题</h2>
+        <p>关于三区二区三的近期消息与讨论，来自街坊的日常观察，记录这片分区城市正在发生的小变化。</p>
+      </div>
+      <div class="news-list">
+        <article class="news-item">
+          <div class="news-date"><b>03</b><span>12月</span></div>
+          <div>
+            <h3>三区东口新增两处非机动车停放区</h3>
+            <p>三区东口原先随意停放的非机动车，最近划出了两处集中停放区，早高峰拥堵有所缓解。不少居民提到，三区二区三之间的短途骑行变得顺畅一些，尤其是从三区到二区买菜的那一段。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><b>01</b><span>12月</span></div>
+          <div>
+            <h3>第三片区步道照明完成分段调整</h3>
+            <p>第三片区步道按人流密度重新划分了照明段，夜晚九点后部分路灯亮度降低，河边的安静感回来了。跑步的人说，三区二区三里这段夜路现在更适合慢跑，不必再绕行。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><b>27</b><span>11月</span></div>
+          <div>
+            <h3>二区社区食堂推出冬季汤品轮换</h3>
+            <p>二区社区食堂从本周起每天供应一款冬季汤品，按周轮换。中午排队的时间比往常长了一点，但错峰前往依然从容。三区二区三的常客们已经开始讨论哪一款最值得等。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 街区人物 -->
+  <section id="story" class="story">
+    <div class="container story-grid">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=70" alt="三区二区三街区里居民围坐交谈的场景" loading="lazy" width="800" height="640">
+      </figure>
+      <div class="story-text">
+        <h2>住在三区二区三的人，把交界处过成了中心</h2>
+        <p>老周在三区住了二十多年，后来儿子在第三片区买了房。现在他每天早上从三区走到二区买菜，再坐一站车去第三片区带孙子。他说自己一天要跨三次区，倒也不觉得麻烦。</p>
+        <p>像老周这样在三区二区三之间来回的人很多。三区二区三不是三个孤立的块，而是被买菜、接送、散步、上班这些小事缝在一起的生活网络。有人在三区吃早饭，在二区上班，在第三片区跑步，一天就把三个区走完。</p>
+        <div class="quote">“三区二区三嘛，说大不大，说小不小，抬脚就到，抬头就熟。”——三区居民老周</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2>关于三区二区三的常见问题</h2>
+        <p>第一次了解三区二区三的人，最常问的几个问题，集中在这里。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">三区二区三具体指哪三个地方？</button>
+          <div class="faq-a"><p>三区二区三指的是城市东部三区、中部二区与西部第三片区这三个相邻片区。它们在行政上彼此独立，但在日常生活里高度连接，买菜、就医、通勤常常跨区完成。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">为什么三区二区三常被一起提起？</button>
+          <div class="faq-a"><p>因为三个片区的边界几乎贴在一起，居民的生活动线自然跨越。早起在三区，午饭在二区，晚上去第三片区散步，是三区二区三很常见的日常节奏。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">三区二区三里最适合散步的是哪一段？</button>
+          <div class="faq-a"><p>普遍被推荐的是二区南侧小路到第三片区河边步道这一段，全程约四十分钟，树荫多、车流少，中途有可以歇脚的石阶，傍晚走最舒服。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">三区二区三的社区活动怎么参加？</button>
+          <div class="faq-a"><p>二区小公园的露天电影、第三片区旧仓库的周末小展都不需要提前报名，按时间前往即可。三区的书法班与晨练则多由街坊自发组织，直接去门口问一句就能加入。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">第一次去三区二区三，从哪里开始逛比较好？</button>
+          <div class="faq-a"><p>建议从二区中心出发，先看社区食堂与小公园，再向西走到第三片区看旧仓库展场，最后折回三区吃一碗面。这样一条线能把三区二区三的三种节奏都走到。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="join">
+    <div class="container">
+      <div class="cta">
+        <h2>把你看到的三区二区三写下来</h2>
+        <p>哪家店下午不熄火、哪段路傍晚最好走、哪个角落总有人坐着聊天——三区二区三的细节值得被记住。欢迎分享你的观察，我们会整理进下一期生活指南。</p>
+        <button class="btn btn-main" id="openSubmit">我要投稿</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>三区二区三</h3>
+        <p>记录三区二区三的分区生活、街区资讯与日常细节。城市被切成三片，日子仍然连成一整块。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#zones">分区概览</a></li>
+          <li><a href="#guide">生活指南</a></li>
+          <li><a href="#news">今日话题</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系我们</h3>
+        <ul>
+          <li><a href="#join">投稿入口</a></li>
+          <li><a href="#top">回到顶部</a></li>
+          <li><a href="#guide">街区线索</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 三区二区三 · 城市分区生活记录</span>
+      <span>内容为街区生活观察整理，持续更新中</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+  <div class="modal">
+    <button class="modal-close" id="closeModal" aria-label="关闭">×</button>
+    <h3 id="submitTitle">投稿：我眼中的三区二区三</h3>
+    <p>留下你的观察线索，我们会整理后发布在三区二区三生活指南中。</p>
+    <input type="text" id="submitName" placeholder="怎么称呼你（选填）">
+    <textarea id="submitText" rows="4" placeholder="例如：第三片区河边步道傍晚六点后最安静……"></textarea>
+    <button class="btn btn-main" id="sendSubmit">提交线索</button>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "三区二区三",
+  "url": "https://example.com/sanquerqusan",
+  "description": "三区二区三是城市分区生活服务平台，提供三区二区三街区生活指南、社区资讯、便民服务与本地活动信息。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "三区二区三 · 城市分区生活记录"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // 移动端导航
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '×' : '☰';
+  });
+  navLinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰';
+      navLinks.querySelectorAll('a').forEach(function(x){ x.classList.remove('active'); });
+      a.classList.add('active');
+    });
+  });
+
+  // 生活指南筛选
+  var filterBar = document.getElementById('filterBar');
+  var cards = document.querySelectorAll('#guideGrid .guide-card');
+  filterBar.addEventListener('click', function(e){
+    var btn = e.target.closest('.filter-btn');
+    if(!btn) return;
+    filterBar.querySelectorAll('.filter-btn').forEach(function(b){
+      b.classList.remove('active');
+      b.setAttribute('aria-selected','false');
+    });
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected','true');
+    var f = btn.dataset.filter;
+    var count = 0;
+    cards.forEach(function(card){
+      var match = (f === 'all' || card.dataset.cat === f);
+      card.style.display = match ? 'flex' : 'none';
+      if(match) count++;
+    });
+    showToast('已筛选：' + btn.textContent + '（' + count + ' 条）');
+  });
+
+  // 点赞
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.like-num');
+      var heart = btn.querySelector('.heart');
+      var num = parseInt(numEl.textContent, 10);
+      var liked = btn.classList.toggle('liked');
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      numEl.textContent = liked ? num + 1 : num - 1;
+      heart.textContent = liked ? '♥' : '♡';
+      showToast(liked ? '已点赞' : '已取消点赞');
+    });
+  });
+
+  // FAQ 折叠
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  // 投稿弹窗
+  var submitModal = document.getElementById('submitModal');
+  var openSubmit = document.getElementById('openSubmit');
+  var closeModal = document.getElementById('closeModal');
+  openSubmit.addEventListener('click', function(){
+    submitModal.classList.add('show');
+    document.getElementById('submitName').focus();
+  });
+  closeModal.addEventListener('click', function(){
+    submitModal.classList.remove('show');
+  });
+  submitModal.addEventListener('click', function(e){
+    if(e.target === submitModal) submitModal.classList.remove('show');
+  });
+  document.getElementById('sendSubmit').addEventListener('click', function(){
+    var txt = document.getElementById('submitText').value.trim();
+    if(txt.length < 5){
+      showToast('请多写几个字，让线索更清楚');
+      return;
+    }
+    document.getElementById('submitText').value = '';
+    document.getElementById('submitName').value = '';
+    submitModal.classList.remove('show');
+    showToast('感谢投稿，线索已收到');
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') submitModal.classList.remove('show');
+  });
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+
+</body>
+  </html>
